@@ -170,7 +170,7 @@ export default function Resume({ data }: ResumeProps) {
                   {data.contact.website && data.contact.linkedin ? " | " : null}
                   {data.contact.linkedin ? (
                     <a href={normalizeUrl(data.contact.linkedin)} target="_blank" rel="noreferrer">
-                      {data.contact.linkedin}
+                      {normalizeUrl(data.contact.linkedin)}
                     </a>
                   ) : null}
                 </p>
