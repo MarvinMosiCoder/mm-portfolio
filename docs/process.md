@@ -337,9 +337,20 @@ When checking the PDF download flow:
 4. Confirm the saved PDF contains the resume content without the floating toolbar.
 5. Update `src/data/resumeData.ts` when the resume content needs to change.
 
-The PDF layout is controlled by print styles in `src/index.css`. The resume component uses
-print-specific class hooks in `src/Components/Resume.tsx` so the saved PDF keeps the A4 page
-size, two-column resume layout, spacing, and colors close to the browser design.
+The PDF layout is controlled by resume and print styles in `src/index.css`. The resume component
+in `src/Components/Resume.tsx` uses a Harvard-style, single-column layout with Times New Roman,
+black text, standard section headings, centered name/contact details, plain visible URLs, and
+normal bullet lists. Institution and company names lead each entry, with italic degrees and roles.
+Dates align to the right on desktop and in print, and stack below the entry details on mobile.
+The name and contact details are part of the document body, not browser page headers or footers.
+Do not add photos, icon-based contact details, tables, timelines, or sidebars to the resume sheet.
+Keep the DOM reading order aligned with the visual order: name/contact, professional summary,
+professional experience, education, technical skills, and optional awards/languages.
+
+PDF exports use A4 pages with 16mm margins on every page. Entries and individual bullets avoid
+page breaks where possible, while the document can flow onto additional pages as content grows.
+Use `Save as PDF` at 100% scale and disable browser headers and footers in the print dialog.
+Verify that text can be selected/copied and stays in the correct reading order in the exported PDF.
 
 The toolbar above the resume (back link, theme toggle, download button) is OS-themed and follows
 `theme.bg`/`theme.accent` like the rest of the site. The resume sheet itself stays white/paper-styled

@@ -10,7 +10,7 @@ interface MainViewProps {
   onNavigateSection: (section: SectionKey) => void;
 }
 
-const STACK = ["PHP(Laravel)", "Python(FastAPI)", "PostgreSQL", "React", "TypeScript", "Tailwind", "MySQL", "n8n Automation", "CloudPanel", "cPanel"];
+const STACK = ["PHP(Laravel)", "Python(FastAPI)", "PostgreSQL", "React", "React Native(Expo)", "Node.js", "Express.js", "Next.js", "TypeScript", "Tailwind", "MySQL", "n8n Automation", "CloudPanel", "cPanel"];
 
 const MainView: React.FC<MainViewProps> = ({ darkMode, onNavigateSection }) => {
   const theme = getOsTheme(darkMode);

@@ -85,14 +85,125 @@ textarea:-webkit-autofill {
   }
 }
 
+/* Keep the resume in one document-order column on screen and in PDF exports. */
+.resume-print-sheet {
+  color: #000;
+  color-scheme: light;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 11pt;
+  line-height: 1.3;
+}
+
+.resume-print-content {
+  padding: 16mm;
+  overflow-wrap: anywhere;
+}
+
+.resume-header {
+  text-align: center;
+}
+
+.resume-header h1 {
+  font-size: 20pt;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.resume-title {
+  margin-top: 3pt;
+  font-style: italic;
+}
+
+.resume-contact {
+  margin-top: 6pt;
+  font-size: 10.5pt;
+}
+
+.resume-contact p + p {
+  margin-top: 2pt;
+}
+
+.resume-contact a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.resume-contact a:hover {
+  text-decoration: underline;
+}
+
+.resume-section {
+  margin-top: 11pt;
+}
+
+.resume-section h2 {
+  margin-bottom: 5pt;
+  border-bottom: 1px solid #000;
+  padding-bottom: 3pt;
+  font-size: 12pt;
+  font-weight: 700;
+}
+
+.resume-entry + .resume-entry {
+  margin-top: 9pt;
+}
+
+.resume-entry h3 {
+  font-weight: 700;
+}
+
+.resume-entry-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12pt;
+}
+
+.resume-entry-date {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.resume-entry-meta {
+  margin-top: 1pt;
+  font-style: italic;
+}
+
+.resume-entry ul {
+  margin-top: 4pt;
+  padding-left: 16pt;
+  list-style: disc;
+}
+
+.resume-entry li + li,
+.resume-skill-group + .resume-skill-group {
+  margin-top: 2pt;
+}
+
+@media screen and (max-width: 639px) {
+  .resume-print-content {
+    padding: 24px 20px;
+  }
+
+  .resume-entry-heading {
+    display: block;
+  }
+
+  .resume-entry-date {
+    text-align: left;
+  }
+}
+
 @media print {
   @page {
     size: A4;
-    margin: 0;
+    margin: 16mm;
   }
 
   html,
   body {
+    color-scheme: light;
     background: white !important;
     margin: 0;
     padding: 0;
@@ -110,34 +221,35 @@ textarea:-webkit-autofill {
   }
 
   .resume-print-sheet {
-    width: 210mm !important;
-    max-width: 210mm !important;
+    width: 100% !important;
+    max-width: none !important;
     min-height: 0 !important;
     margin: 0 auto !important;
     box-shadow: none !important;
   }
 
   .resume-print-content {
-    padding: 8mm !important;
+    padding: 0 !important;
   }
 
-  .resume-print-grid {
-    display: grid !important;
-    grid-template-columns: 0.9fr 1.45fr !important;
-    gap: 7mm !important;
+  .resume-header,
+  .resume-entry,
+  .resume-print-sheet li {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
-  /* Let columns paginate instead of moving the entire grid to a new page. */
-  .resume-print-grid > div {
-    min-height: 0;
+  .resume-print-sheet p,
+  .resume-print-sheet li {
+    orphans: 3;
+    widows: 3;
   }
 
-  .resume-print-grid li {
-    line-height: 1.5;
-  }
-
-  .resume-print-sheet h2 {
+  .resume-print-sheet h2,
+  .resume-print-sheet h3,
+  .resume-entry-meta {
     break-after: avoid;
+    page-break-after: avoid;
   }
 
   a {

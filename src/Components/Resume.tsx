@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { Mail, Phone, MapPin, Globe, Linkedin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { FaArrowLeft, FaFileDownload, FaMoon, FaSun } from "react-icons/fa";
-import AOS from "aos";
 import { getOsTheme } from "../theme/osTheme";
 
 export type ExperienceItem = {
@@ -52,22 +50,6 @@ type ResumeProps = {
   data: ResumeData;
 };
 
-function SidebarHeading({ children }: { children: React.ReactNode }) {
-  return (
-    <h2 className="mb-3 text-[13px] font-extrabold uppercase tracking-[2px] text-slate-900">
-      {children}
-    </h2>
-  );
-}
-
-function MainHeading({ children }: { children: React.ReactNode }) {
-  return (
-    <h2 className="mb-4 text-[26px] font-extrabold uppercase tracking-[1.5px] text-slate-900">
-      {children}
-    </h2>
-  );
-}
-
 function normalizeUrl(url?: string) {
   if (!url) return "";
   if (url.startsWith("http://") || url.startsWith("https://")) return url;
@@ -86,10 +68,6 @@ export default function Resume({ data }: ResumeProps) {
   });
 
   useEffect(() => {
-    AOS.init({ duration: 800, offset: 80, once: false });
-  }, []);
-
-  useEffect(() => {
     const root = document.documentElement;
     if (darkMode) {
       root.classList.add("dark");
@@ -100,9 +78,11 @@ export default function Resume({ data }: ResumeProps) {
     }
   }, [darkMode]);
   const theme = getOsTheme(darkMode);
-  const nameParts = data.name.trim().split(" ");
-  const firstName = nameParts[0] ?? "";
-  const lastName = nameParts.slice(1).join(" ");
+  const skillGroups = [
+    { label: "Frontend", items: data.skills?.frontend },
+    { label: "Backend", items: data.skills?.backend },
+    { label: "Tools and Other Skills", items: data.skills?.tools },
+  ].filter((group) => group.items?.length);
   const handleDownloadPdf = () => {
     window.print();
   };
@@ -130,7 +110,7 @@ export default function Resume({ data }: ResumeProps) {
         </Link>
 
         <span className="hidden sm:inline text-xs" style={{ color: theme.textDim }}>
-          resume.pdf — print preview
+          resume.pdf — Harvard style
         </span>
 
         <div className="flex items-center gap-2">
@@ -156,253 +136,124 @@ export default function Resume({ data }: ResumeProps) {
         </div>
       </div>
 
-      <div
-        className="
-          resume-print-sheet
-          mx-auto mt-6 bg-white shadow-sm print:shadow-none print:mt-0
-          w-full max-w-[794px]
-          min-h-[1123px]
-        "
-      >
-        <div className="resume-print-content px-8 py-8 md:px-9 md:py-8 print:px-[28px] print:py-[26px]">
-          {/* HEADER */}
-          <div className="flex items-start justify-between gap-5">
-            <div className="min-w-0">
-              <p className="text-[16px] uppercase tracking-[4px] text-slate-700 leading-none">
-                {firstName}
+      <article className="resume-print-sheet mx-auto mt-6 w-full max-w-[794px] bg-white shadow-sm">
+        <div className="resume-print-content">
+          <header className="resume-header">
+            <h1>{data.name}</h1>
+            <p className="resume-title">{data.title}</p>
+            <div className="resume-contact">
+              <p>
+                {[
+                  data.contact.email ? (
+                    <a key="email" href={`mailto:${data.contact.email}`}>
+                      {data.contact.email}
+                    </a>
+                  ) : null,
+                  data.contact.phone || null,
+                  data.contact.address || null,
+                ]
+                  .filter(Boolean)
+                  .map((item, index) => (
+                    <React.Fragment key={index}>
+                      {index > 0 ? " | " : null}
+                      {item}
+                    </React.Fragment>
+                  ))}
               </p>
-
-              <h1 className="mt-1 text-[44px] md:text-[54px] font-black uppercase tracking-[3px] text-slate-900 leading-[0.95] break-words">
-                {lastName}
-              </h1>
-
-              <p className="mt-3 text-[11px] md:text-[13px] uppercase tracking-[6px] text-slate-600">
-                {data.title}
-              </p>
+              {data.contact.website || data.contact.linkedin ? (
+                <p>
+                  {data.contact.website ? (
+                    <a href={normalizeUrl(data.contact.website)} target="_blank" rel="noreferrer">
+                      {data.contact.website}
+                    </a>
+                  ) : null}
+                  {data.contact.website && data.contact.linkedin ? " | " : null}
+                  {data.contact.linkedin ? (
+                    <a href={normalizeUrl(data.contact.linkedin)} target="_blank" rel="noreferrer">
+                      {data.contact.linkedin}
+                    </a>
+                  ) : null}
+                </p>
+              ) : null}
             </div>
+          </header>
 
-            {data.avatarUrl ? (
-              <img
-                src={data.avatarUrl}
-                alt={data.name}
-                className="w-[96px] h-[96px] md:w-[110px] md:h-[110px] rounded-full object-cover shrink-0"
-              />
-            ) : null}
-          </div>
+          {data.profile ? (
+            <section className="resume-section">
+              <h2>Professional Summary</h2>
+              <p>{data.profile}</p>
+            </section>
+          ) : null}
 
-          <div className="mt-6 border-t border-slate-300 pt-5">
-            <div className="resume-print-grid grid grid-cols-1 md:grid-cols-[0.9fr_1.45fr] gap-8 print:gap-7">
-              {/* LEFT COLUMN */}
-              <div className="space-y-7 print:space-y-4">
-                <section className="break-inside-avoid-page">
-                  <SidebarHeading>Contact</SidebarHeading>
-
-                  <div className="space-y-2.5 text-[12.5px] leading-5 text-slate-700">
-                    {data.contact.phone ? (
-                      <div className="flex items-start gap-3">
-                        <Phone size={14} className="mt-[2px] shrink-0" />
-                        <span>{data.contact.phone}</span>
-                      </div>
-                    ) : null}
-
-                    {data.contact.email ? (
-                      <div className="flex items-start gap-3 break-all">
-                        <Mail size={14} className="mt-[2px] shrink-0" />
-                        <a href={`mailto:${data.contact.email}`}>
-                          {data.contact.email}
-                        </a>
-                      </div>
-                    ) : null}
-
-                    {data.contact.address ? (
-                      <div className="flex items-start gap-3">
-                        <MapPin size={14} className="mt-[2px] shrink-0" />
-                        <span>{data.contact.address}</span>
-                      </div>
-                    ) : null}
-
-                    {data.contact.website ? (
-                      <div className="flex items-start gap-3 break-all">
-                        <Globe size={14} className="mt-[2px] shrink-0" />
-                        <a
-                          href={normalizeUrl(data.contact.website)}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="underline"
-                        >
-                          {data.contact.website}
-                        </a>
-                      </div>
-                    ) : null}
-
-                    {data.contact.linkedin ? (
-                      <div className="flex items-start gap-3 break-all">
-                        <Linkedin size={14} className="mt-[2px] shrink-0" />
-                        <a
-                          href={normalizeUrl(data.contact.linkedin)}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="underline"
-                        >
-                          LinkedIn Profile
-                        </a>
-                      </div>
-                    ) : null}
+          {data.experience.length > 0 ? (
+            <section className="resume-section">
+              <h2>Professional Experience</h2>
+              {data.experience.map((exp, index) => (
+                <div key={index} className="resume-entry">
+                  <div className="resume-entry-heading">
+                    <h3>{exp.company}</h3>
+                    <p className="resume-entry-date">{exp.time}</p>
                   </div>
-                </section>
+                  <p className="resume-entry-meta">{exp.role}</p>
+                  {exp.bullets.length > 0 ? (
+                    <ul>
+                      {exp.bullets.map((bullet, bulletIndex) => (
+                        <li key={bulletIndex}>{bullet}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
+              ))}
+            </section>
+          ) : null}
 
-                <div className="border-t border-slate-300" />
-
-                {data.skills ? (
-                  <section className="break-inside-avoid-page">
-                    <SidebarHeading>Skills</SidebarHeading>
-
-                    <div className="space-y-3 text-[12.5px] leading-5 text-slate-700">
-                      {data.skills.frontend?.length ? (
-                        <div>
-                          <p className="mb-1.5 font-bold uppercase tracking-[1px] text-slate-900">
-                            Frontend:
-                          </p>
-                          <ul className="list-disc pl-5 space-y-0.5">
-                            {data.skills.frontend.map((item, index) => (
-                              <li key={index}>{item}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      ) : null}
-
-                      {data.skills.backend?.length ? (
-                        <div>
-                          <p className="mb-1.5 font-bold uppercase tracking-[1px] text-slate-900">
-                            Backend
-                          </p>
-                          <ul className="list-disc pl-5 space-y-0.5">
-                            {data.skills.backend.map((item, index) => (
-                              <li key={index}>{item}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      ) : null}
-
-                      {data.skills.tools?.length ? (
-                        <div>
-                          <p className="mb-1.5 font-bold uppercase tracking-[1px] text-slate-900">
-                            Tools & Other Skills
-                          </p>
-                          <ul className="list-disc pl-5 space-y-0.5">
-                            {data.skills.tools.map((item, index) => (
-                              <li key={index}>{item}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      ) : null}
-                    </div>
-                  </section>
-                ) : null}
-
-                <div className="border-t border-slate-300" />
-
-                <section className="break-inside-avoid-page">
-                  <SidebarHeading>Education</SidebarHeading>
-
-                  <div className="space-y-4">
-                    {data.education.map((edu, index) => (
-                      <div
-                        key={index}
-                        className="relative border-l border-slate-300 pl-4"
-                      >
-                        <div className="absolute -left-[5px] top-[6px] h-2 w-2 rounded-full bg-slate-700" />
-                        <h3 className="text-[13px] font-extrabold uppercase text-slate-900">
-                          {edu.degree}
-                        </h3>
-                        <p className="text-[12.5px] leading-5 text-slate-700">
-                          {edu.school}
-                        </p>
-                        <p className="text-[12.5px] leading-5 text-slate-600">
-                          {edu.time}
-                        </p>
-                        {edu.location ? (
-                          <p className="text-[12.5px] leading-5 text-slate-600">
-                            {edu.location}
-                          </p>
-                        ) : null}
-                      </div>
-                    ))}
+          {data.education.length > 0 ? (
+            <section className="resume-section">
+              <h2>Education</h2>
+              {data.education.map((edu, index) => (
+                <div key={index} className="resume-entry">
+                  <div className="resume-entry-heading">
+                    <h3>{edu.school}</h3>
+                    <p className="resume-entry-date">{edu.time}</p>
                   </div>
-                </section>
-              </div>
+                  <p className="resume-entry-meta">{edu.degree}</p>
+                  {edu.location ? <p>{edu.location}</p> : null}
+                </div>
+              ))}
+            </section>
+          ) : null}
 
-              {/* RIGHT COLUMN */}
-              <div className="space-y-7 print:space-y-4">
-                {data.profile ? (
-                  <section className="break-inside-avoid-page">
-                    <SidebarHeading>Summary</SidebarHeading>
-                    <div className="border-l border-slate-300 pl-5">
-                      <p className="text-[13.5px] leading-6 text-slate-700">
-                        {data.profile}
-                      </p>
-                    </div>
-                  </section>
-                ) : null}
+          {skillGroups.length > 0 ? (
+            <section className="resume-section">
+              <h2>Technical Skills</h2>
+              {skillGroups.map((group) => (
+                <p className="resume-skill-group" key={group.label}>
+                  <strong>{group.label}:</strong> {group.items?.join(", ")}
+                </p>
+              ))}
+            </section>
+          ) : null}
 
-                <div className="border-t border-slate-300" />
+          {data.awards && data.awards.length > 0 ? (
+            <section className="resume-section">
+              <h2>Awards</h2>
+              {data.awards.map((award, index) => (
+                <div key={index} className="resume-entry">
+                  <h3>{award.title}</h3>
+                  <p className="resume-entry-meta">{award.org} | {award.time}</p>
+                </div>
+              ))}
+            </section>
+          ) : null}
 
-                <section>
-                  <MainHeading>Professional Experience</MainHeading>
-
-                  <div className="relative border-l border-slate-300 pl-6 space-y-7">
-                    {data.experience.map((exp, index) => (
-                      <div key={index} className="relative break-inside-avoid-page">
-                        <div className="absolute -left-[29px] top-[7px] h-2.5 w-2.5 rounded-full bg-slate-700" />
-
-                        <h3 className="text-[15px] font-extrabold uppercase tracking-[1px] text-slate-900">
-                          {exp.role}
-                        </h3>
-
-                        <div className="mb-2 flex flex-wrap items-center gap-x-3 text-[13px] text-slate-700">
-                          <span className="font-semibold">{exp.company}</span>
-                          <span>|</span>
-                          <span>{exp.time}</span>
-                        </div>
-
-                        <ul className="list-disc pl-5 space-y-1 text-[13px] leading-6 text-slate-700">
-                          {exp.bullets.map((bullet, bulletIndex) => (
-                            <li key={bulletIndex}>{bullet}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-
-                {data.awards && data.awards.length > 0 ? (
-                  <>
-                    <div className="border-t border-slate-300" />
-                    <section className="break-inside-avoid-page">
-                      <SidebarHeading>Awards</SidebarHeading>
-                      <div className="space-y-3">
-                        {data.awards.map((award, index) => (
-                          <div key={index}>
-                            <h3 className="text-[13px] font-bold uppercase text-slate-900">
-                              {award.title}
-                            </h3>
-                            <p className="text-[12.5px] text-slate-700">
-                              {award.org}
-                            </p>
-                            <p className="text-[12.5px] text-slate-600">
-                              {award.time}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    </section>
-                  </>
-                ) : null}
-              </div>
-            </div>
-          </div>
+          {data.languages && data.languages.length > 0 ? (
+            <section className="resume-section">
+              <h2>Languages</h2>
+              <p>{data.languages.map((language) => language.name).join(", ")}</p>
+            </section>
+          ) : null}
         </div>
-      </div>
+      </article>
     </div>
   );
 }

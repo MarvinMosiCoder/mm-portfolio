@@ -17,12 +17,13 @@ export const resumeDataMap: Record<string, ResumeData> = {
     skills: {
       frontend: [
         "React",
+        "React Native(Expo)",
         "Next.js / TypeScript",
         "JavaScript",
         "HTML / CSS / Tailwind",
         "jQuery",
       ],
-      backend: ["PHP (Laravel), CodeIgniter", "Python (FastAPI)", "PostgreSQL","MySQL"],
+      backend: ["PHP (Laravel), CodeIgniter", "Python (FastAPI)", "PostgreSQL","MySQL","Node.js","Express.js"],
       tools: [
         "Adobe Photoshop",
         "REST APIs",
@@ -31,7 +32,8 @@ export const resumeDataMap: Record<string, ResumeData> = {
         "CloudPanel",
         "cPanel",
         "N8N Automation",
-        "Docker"
+        "Docker",
+        "Claude Code / ChatGPT"
       ],
     },
     experience: [
@@ -61,12 +63,12 @@ export const resumeDataMap: Record<string, ResumeData> = {
     ],
     education: [
       {
-        degree: "BSIT",
+        degree: "Bachelor of Science in Information Technology (BSIT)",
         school: "City of Malabon University",
         time: "2017 - 2020",
       },
       {
-        degree: "Computer Science",
+        degree: "Vocational Course in Computer Science",
         school: "Access Computer College",
         time: "2016 - 2017",
       },

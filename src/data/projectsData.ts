@@ -20,9 +20,9 @@ export const projectsData: Project[] = [
   {
     id: '1',
     year: '2026',
-    project_name: 'Chartineer',
+    project_name: 'Chartineer Web Application and Mobile App',
     made_at: 'Personal Project',
-    build_with: ['PHP(Laravel)', 'React', 'TypeScript', 'Tailwind','MySQL'],
+    build_with: ['PHP(Laravel)', 'React', 'React Native(Expo)', 'Node.js', 'Express.js', 'TypeScript', 'Tailwind','MySQL'],
     description: "A trading-practice platform for exploring market data, replaying candles, and reviewing simulated trades. Now developed as Chartineer.",
     features: ["Multi-exchange market data and candle replay", "Simulated trade execution and chart drawings", "Trade journal, performance reports, and alerts"],
     images: [
