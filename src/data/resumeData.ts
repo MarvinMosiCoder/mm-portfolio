@@ -13,7 +13,7 @@ export const resumeDataMap: Record<string, ResumeData> = {
       linkedin: "linkedin.com/in/marvin-mosico-0b1467210",
     },
     profile:
-      "Full Stack Web Developer with hands-on experience in designing, developing, and maintaining scalable web applications. Proficient in modern frontend and backend technologies, with a strong focus on performance, usability, and clean code practices. Adept at collaborating with cross-functional teams to deliver high-quality solutions aligned with business objectives.",
+      "Full Stack Web Developer with hands-on experience in designing, developing, and maintaining scalable web applications. Proficient in modern frontend and backend technologies, with a strong focus on performance, usability, and clean code practices. Skilled in provisioning and hardening Linux servers and deploying applications to production. Adept at collaborating with cross-functional teams to deliver high-quality solutions aligned with business objectives.",
     skills: {
       frontend: [
         "React",
@@ -24,15 +24,21 @@ export const resumeDataMap: Record<string, ResumeData> = {
         "jQuery",
       ],
       backend: ["PHP (Laravel), CodeIgniter", "Python (FastAPI)", "PostgreSQL","MySQL","Node.js","Express.js"],
+      devops: [
+        "Linux Server Setup and Administration",
+        "Linux Command Line",
+        "Server Hardening (Basic and Advanced)",
+        "Application Deployment",
+        "Docker",
+        "CloudPanel",
+        "cPanel",
+      ],
       tools: [
         "Adobe Photoshop",
         "REST APIs",
         "Responsive Design",
         "Version Control (Git)",
-        "CloudPanel",
-        "cPanel",
         "N8N Automation",
-        "Docker",
         "Claude Code / ChatGPT"
       ],
     },

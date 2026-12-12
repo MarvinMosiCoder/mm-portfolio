@@ -10,7 +10,7 @@ interface MainViewProps {
   onNavigateSection: (section: SectionKey) => void;
 }
 
-const STACK = ["PHP(Laravel)", "Python(FastAPI)", "PostgreSQL", "React", "React Native(Expo)", "Node.js", "Express.js", "Next.js", "TypeScript", "Tailwind", "MySQL", "n8n Automation", "CloudPanel", "cPanel"];
+const STACK = ["PHP(Laravel)", "Python(FastAPI)", "PostgreSQL", "React", "React Native(Expo)", "Node.js", "Express.js", "Next.js", "TypeScript", "Tailwind", "MySQL", "n8n Automation", "Linux", "Server Hardening", "Docker", "CloudPanel", "cPanel"];
 
 const MainView: React.FC<MainViewProps> = ({ darkMode, onNavigateSection }) => {
   const theme = getOsTheme(darkMode);
@@ -33,7 +33,8 @@ const MainView: React.FC<MainViewProps> = ({ darkMode, onNavigateSection }) => {
       <div className="os-sans space-y-4 text-sm leading-relaxed" style={{ color: theme.textMuted }}>
         <p>
           Full Stack Web Developer with hands-on experience in designing, developing, and maintaining scalable web applications. 
-          Proficient in modern frontend and backend technologies, with a strong focus on performance, usability, and clean code practices. 
+          Proficient in modern frontend and backend technologies, with a strong focus on performance, usability, and clean code practices.
+          Skilled in provisioning and hardening Linux servers and deploying applications to production.
           Adept at collaborating with cross-functional teams to deliver high-quality solutions aligned with business objectives.
         </p>
         <p>Off the clock: Gaming and Travel keep the curiosity sharp.</p>
@@ -83,7 +84,7 @@ const MainView: React.FC<MainViewProps> = ({ darkMode, onNavigateSection }) => {
           AVAILABLE FOR
         </div>
         <p className="os-sans mt-1.5 text-sm" style={{ color: theme.text }}>
-          Web applications, dashboards, and internal business systems.
+          Web applications, dashboards, internal business systems, and server setup and deployment.
         </p>
       </div>
     </div>

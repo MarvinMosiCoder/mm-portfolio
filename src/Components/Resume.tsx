@@ -39,6 +39,7 @@ export type ResumeData = {
   skills?: {
     frontend?: string[];
     backend?: string[];
+    devops?: string[];
     tools?: string[];
   };
   experience: ExperienceItem[];
@@ -81,6 +82,7 @@ export default function Resume({ data }: ResumeProps) {
   const skillGroups = [
     { label: "Frontend", items: data.skills?.frontend },
     { label: "Backend", items: data.skills?.backend },
+    { label: "DevOps and Server Administration", items: data.skills?.devops },
     { label: "Tools and Other Skills", items: data.skills?.tools },
   ].filter((group) => group.items?.length);
   const handleDownloadPdf = () => {

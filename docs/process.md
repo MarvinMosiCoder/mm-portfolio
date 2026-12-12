@@ -112,8 +112,9 @@ Keep new UI consistent with this system rather than introducing one-off styling.
   squares), where `theme.panel` is too close to `bg` in dark mode to read as a checker. Status
   colors are `theme.success` / `theme.danger` — don't hardcode a red or green.
 - **Chip list**: the tech-stack chips on the About window (`src/Components/MainView.tsx`,
-  `STACK` array) currently read PHP Laravel, Python, FastAPI, PostgreSQL, React, TypeScript,
-  Tailwind, MySQL, n8n Automation, CloudPanel, cPanel. Keep this list honest — it was trimmed to
+  `STACK` array) currently read PHP (Laravel), Python (FastAPI), PostgreSQL, React, React Native
+  (Expo), Node.js, Express.js, Next.js, TypeScript, Tailwind, MySQL, n8n Automation, Linux, Server
+  Hardening, Docker, CloudPanel, cPanel. Keep this list honest — it was trimmed to
   remove "Supabase" when the database-backed admin area was removed; don't add a technology here
   unless it's actually used somewhere in the live app. The bio prose directly below the chips names
   a narrower set, so keep the two consistent.
